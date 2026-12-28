@@ -107,7 +107,7 @@ def layout(slug,title,desc,main):
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<p class="demo">Site de démonstration : entreprise, coordonnées, projets et avis fictifs</p>
+<p class="demo">Démo : entreprise, adresse, e-mail, projets et avis fictifs. Numéro de contact réel.</p>
 <header><div class="wrap nav">{brand}
 <nav aria-label="Navigation principale"><button class="burger" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu">{links}<li><a class="btn" href="devis.html">Demander un devis</a></li></ul></nav></div></header>
 <main id="contenu">{main}</main>
@@ -115,7 +115,7 @@ def layout(slug,title,desc,main):
 <div>{brand}<p>Services aux entreprises et solutions professionnelles à Kinshasa.</p></div>
 <div><h3>Navigation</h3><ul>{"".join(f'<li><a href="{s}.html">{n}</a></li>' for s,n in NAV)}<li><a href="devis.html">Devis</a></li></ul></div>
 <div><h3>Services</h3><ul>{"".join(f'<li><a href="services.html#{s[0]}">{s[1]}</a></li>' for s in SERVICES)}</ul></div>
-<div><h3>Contact (fictif)</h3><ul><li>Avenue de la Démonstration, Gombe, Kinshasa</li><li>+243 000 000 000</li><li>contact@nova-business.example</li><li><a data-wa="{WA_HELLO}" href="https://wa.me/">WhatsApp</a></li></ul></div></div>
+<div><h3>Contact</h3><ul><li>Avenue de la Démonstration, Gombe, Kinshasa (fictive)</li><li>+243 826 521 068</li><li>contact@nova-business.example (fictif)</li><li><a data-wa="{WA_HELLO}" href="https://wa.me/">WhatsApp</a></li></ul></div></div>
 <p class="legal">© 2026 NOVA BUSINESS GROUP. Entreprise fictive créée à titre d’échantillon de site web.</p></div></footer>
 <a class="btn float" data-wa="{WA_HELLO}" href="https://wa.me/">WhatsApp</a>
 <script src="app.js" defer></script>
@@ -176,9 +176,9 @@ def form(kind,extra):
 opts='<option value="">Choisir un service</option>'+"".join(f'<option data-slug="{s[0]}">{s[1]}</option>' for s in SERVICES)+'<option data-slug="autre">Autre demande</option>'
 pages["devis"]=("Demande de devis | NOVA BUSINESS GROUP","Préparez votre demande de devis et envoyez-la par WhatsApp.",
 head("Demande de devis","Remplissez les champs, vérifiez le message, puis envoyez-le.")+'<section><div class="wrap" style="max-width:860px">'+form("Demande de devis",field("service","Service recherché",f'<select id="service" name="service" aria-describedby="service-err">{opts}</select>'))+'</div></section>')
-pages["contact"]=("Contact | NOVA BUSINESS GROUP","Coordonnées fictives, WhatsApp, e-mail et demande de rendez-vous à Kinshasa.",
+pages["contact"]=("Contact | NOVA BUSINESS GROUP","Coordonnées, WhatsApp, e-mail et demande de rendez-vous à Kinshasa.",
 head("Contactez-nous","Une question ou un rendez-vous ? Écrivez-nous.")+f'''<section><div class="wrap split" style="align-items:start"><div class="info">
-<div><b>Adresse (fictive)</b>Avenue de la Démonstration, commune de la Gombe, Kinshasa, RDC</div><div><b>Téléphone (fictif)</b>+243 000 000 000</div><div><b>E-mail (fictif)</b>contact@nova-business.example</div><div><b>Horaires (fictifs)</b>Lundi au vendredi, 8 h à 17 h. Samedi, 9 h à 13 h.</div>
+<div><b>Adresse (fictive)</b>Avenue de la Démonstration, commune de la Gombe, Kinshasa, RDC</div><div><b>Téléphone et WhatsApp (contact réel de la démo)</b>+243 826 521 068</div><div><b>E-mail (fictif)</b>contact@nova-business.example</div><div><b>Horaires (fictifs)</b>Lundi au vendredi, 8 h à 17 h. Samedi, 9 h à 13 h.</div>
 <div class="row"><a class="btn dark" data-wa="Bonjour NOVA, je souhaite prendre rendez-vous." href="https://wa.me/">Prendre rendez-vous sur WhatsApp</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=Gombe%2C%20Kinshasa">Voir la Gombe sur la carte</a></div></div>
 {form("Contact / rendez-vous",field("date","Date souhaitée (facultatif)",'<input id="date" name="date" type="date">'))}</div></section>''')
 

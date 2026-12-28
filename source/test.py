@@ -26,7 +26,7 @@ with sync_playwright() as p:
         pg.goto(B+"devis.html#digital"); assert "digitales" in pg.input_value("#service")
         pg.click("button[type=submit]"); assert pg.locator(".err:not(:empty)").count()==4
         pg.fill("#nom","Jean Test");pg.fill("#telephone","+243 810 000 000");pg.fill("#email","a@b.cd");pg.fill("#message","Je veux un site pour ma boutique.")
-        pg.click("button[type=submit]"); assert pg.is_visible(".result"); assert pg.get_attribute(".result a","href").startswith("https://wa.me/?text=Demande")
+        pg.click("button[type=submit]"); assert pg.is_visible(".result"); assert pg.get_attribute(".result a","href").startswith("https://wa.me/243826521068?text=Demande")
         pg.goto(B+"realisations.html"); pg.click("[data-f=digital]"); assert pg.locator(".shot:visible").count()==2
         pg.click(".shot:visible >> nth=0"); pg.click("[data-next]"); assert "Boyokani" in pg.inner_text("#vt"); pg.keyboard.press("Escape")
         print(w,"formulaire + galerie OK")

@@ -1,7 +1,7 @@
 (() => {
   // Numéro WhatsApp : chiffres seulement, indicatif compris (ex. 243XXXXXXXXX).
   // Vide = WhatsApp laisse choisir le destinataire (aucun inconnu contacté en démo).
-  const WHATSAPP = "";
+  const WHATSAPP = "243826521068";
   const wa = text => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
